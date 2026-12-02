@@ -17,8 +17,6 @@ use Drupal\soe_profile\Attribute\InstallTask;
  */
 class InstallTaskManager extends DefaultPluginManager {
 
-  use StringTranslationTrait;
-
   /**
    * Array of completed plugin ids.
    *
@@ -78,7 +76,7 @@ class InstallTaskManager extends DefaultPluginManager {
       // bad development work.
       if (in_array($task_definition['id'], $requesting_plugins)) {
         $requesting_plugins[] = $task_definition['id'];
-        throw new \Exception($this->t('Circular dependencies detected. %path', ['%path' => implode(' -> ', $requesting_plugins)]));
+        throw new \Exception(sprintf('Circular dependencies detected. %s', implode(' -> ', $requesting_plugins)));
       }
 
       $requesting_plugins[] = $task_definition['id'];

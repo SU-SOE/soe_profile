@@ -139,6 +139,24 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
+   * Builds a mocked ImmutableConfig for google_analytics.settings.
+   */
+  protected function mockGaConfig(string $account, string $pages = '', int $mode = 0): ImmutableConfig {
+    $config = $this->createMock(ImmutableConfig::class);
+    $config->method('get')->willReturnMap([
+      ['account', $account],
+      ['visibility.request_path_pages', $pages],
+      ['visibility.request_path_mode', $mode],
+    ]);
+    $config->method('getCacheContexts')->willReturn([]);
+    $config->method('getCacheTags')->willReturn(['config:google_analytics.settings']);
+    $config->method('getCacheMaxAge')->willReturn(-1);
+    return $config;
+  }
+
+  /**
+   * Sets up the config factory mock for theme and analytics settings.
+   *
    * Sets up the configFactory mock to return the given config for
    * '<theme>.settings' and a separate config mock for
    * 'google_analytics.settings'.
@@ -219,6 +237,8 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
+   * Tests that is_front defaults to FALSE when isFrontPage() throws.
+   *
    * When isFrontPage() throws an exception (e.g. database unavailable),
    * is_front defaults to FALSE and the path/alias/class logic still runs.
    */
@@ -236,6 +256,8 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
+   * Tests that the front page gets no page or section classes.
+   *
    * On the front page, no page-/section- classes are added and the alias
    * manager is never consulted.
    */
@@ -253,8 +275,7 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
-   * When not on the front page and the alias is empty, no classes are
-   * added.
+   * Tests that an empty alias adds no classes.
    */
   public function testPreprocessHtmlNotFrontPageWithEmptyAlias(): void {
     $this->themeSettingsProvider->method('getSetting')->willReturn([]);
@@ -287,8 +308,10 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
-   * A multi-segment alias adds a page- class for the full alias and a
-   * section- class for just the first segment.
+   * Tests page and section classes for a multi-segment alias.
+   *
+   * A multi-segment alias adds a page- class for the full alias and a section-
+   * class for just the first segment.
    */
   public function testPreprocessHtmlNotFrontPageWithMultiSegmentAlias(): void {
     $this->themeSettingsProvider->method('getSetting')->willReturn([]);
@@ -305,8 +328,10 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
-   * Theme setting config variables are unioned into $variables, and
-   * base_path() is set.
+   * Tests that theme settings and base_path are added to the variables.
+   *
+   * Theme setting config variables are unioned into $variables, and base_path()
+   * is set.
    */
   public function testPreprocessHtmlUnionsThemeSettingsAndSetsBasePath(): void {
     $this->themeSettingsProvider->method('getSetting')->willReturn([]);
@@ -337,6 +362,8 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
+   * Tests analytics variables when the google_analytics module is disabled.
+   *
    * When AH_SITE_ENVIRONMENT is set but the google_analytics module is not
    * enabled, add_global_ga is TRUE but ga_module_enabled is not set.
    */
@@ -355,8 +382,10 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
-   * When AH_SITE_ENVIRONMENT is set and the google_analytics module is
-   * enabled with an account configured, ga_module_enabled is TRUE.
+   * Tests analytics variables when the google_analytics module is enabled.
+   *
+   * When AH_SITE_ENVIRONMENT is set and the google_analytics module is enabled
+   * with an account configured, ga_module_enabled is TRUE.
    */
   public function testPreprocessHtmlWithAcquiaEnvironmentAndGaModuleWithAccount(): void {
     $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
@@ -364,9 +393,7 @@ class HtmlHooksTest extends UnitTestCase {
     $this->pathMatcher->method('isFrontPage')->willReturn(TRUE);
     $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
 
-    $gaConfig = $this->createMock(ImmutableConfig::class);
-    $gaConfig->method('get')->with('account')->willReturn('UA-12345');
-    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $gaConfig);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('UA-12345'));
 
     $variables = ['attributes' => []];
     $this->hooks->preprocessHtml($variables);
@@ -376,8 +403,10 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
-   * When the google_analytics module is enabled but no account is
-   * configured, ga_module_enabled is FALSE.
+   * Tests analytics variables when no analytics account is configured.
+   *
+   * When the google_analytics module is enabled but no account is configured,
+   * ga_module_enabled is FALSE.
    */
   public function testPreprocessHtmlWithAcquiaEnvironmentAndGaModuleWithoutAccount(): void {
     $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
@@ -385,14 +414,78 @@ class HtmlHooksTest extends UnitTestCase {
     $this->pathMatcher->method('isFrontPage')->willReturn(TRUE);
     $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
 
-    $gaConfig = $this->createMock(ImmutableConfig::class);
-    $gaConfig->method('get')->with('account')->willReturn('');
-    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $gaConfig);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig(''));
 
     $variables = ['attributes' => []];
     $this->hooks->preprocessHtml($variables);
 
+    $this->assertTrue($variables['add_global_ga']);
     $this->assertFalse($variables['ga_module_enabled']);
+  }
+
+  /**
+   * Paths excluded in the GA module's visibility settings get no tracker.
+   */
+  public function testPreprocessHtmlGaExcludedPath(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/saml_login');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/saml_login');
+    $this->pathMatcher->method('matchPath')
+      ->with('/saml_login', "/user/*\r\n/saml_login")
+      ->willReturn(TRUE);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', "/user/*\r\n/saml_login"));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
+    $this->assertFalse($variables['ga_module_enabled']);
+    $this->assertContains('url.path', $variables['#cache']['contexts']);
+    $this->assertContains('config:google_analytics.settings', $variables['#cache']['tags']);
+  }
+
+  /**
+   * The internal path is checked too when it differs from the alias.
+   */
+  public function testPreprocessHtmlGaExcludedInternalPath(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/user/5');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/people/jane');
+    $this->pathMatcher->method('matchPath')->willReturnMap([
+      ['/people/jane', '/user/*', FALSE],
+      ['/user/5', '/user/*', TRUE],
+    ]);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', '/user/*'));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
+  }
+
+  /**
+   * In "only the listed pages" mode, unlisted paths get no tracker.
+   */
+  public function testPreprocessHtmlGaOnlyListedPagesMode(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/node/1');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/about');
+    $this->pathMatcher->method('matchPath')->willReturn(FALSE);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', '/news/*', 1));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
   }
 
 }
@@ -400,10 +493,12 @@ class HtmlHooksTest extends UnitTestCase {
 namespace Drupal\stanford_basic\Hook;
 
 if (!function_exists(__NAMESPACE__ . '\base_path')) {
+
   /**
    * Stub for base_path() so unit tests don't require a full bootstrap.
    */
   function base_path() {
     return '/';
   }
+
 }

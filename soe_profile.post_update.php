@@ -2,7 +2,7 @@
 
 /**
  * @file
- * soe_profile.install
+ * Soe_profile.install.
  */
 
 /**

@@ -42,7 +42,7 @@ class InstallHooksTest extends UnitTestCase {
   }
 
   /**
-   * finalTask() delegates to the install_tasks plugin manager's runTasks().
+   * FinalTask() delegates to the install_tasks plugin manager's runTasks().
    */
   public function testFinalTaskRunsInstallTasks(): void {
     $installTaskManager = $this->createMock(InstallTaskManager::class);
@@ -67,17 +67,12 @@ class InstallHooksTest extends UnitTestCase {
     $routeBuilder = $this->createMock(RouteBuilderInterface::class);
     $routeBuilder->expects($this->never())->method('rebuild');
 
-    $container = new ContainerBuilder();
-    $container->set('router.builder', $routeBuilder);
-    \Drupal::setContainer($container);
-
     $configPage = $this->createMock(ConfigPagesInterface::class);
-    $this->hooks->configPagesPresave($configPage);
+    (new InstallHooks($routeBuilder))->configPagesPresave($configPage);
   }
 
   /**
-   * When install_state exists but installation has already finished, the
-   * router is not rebuilt either.
+   * Test the router is not rebuilt once installation has finished.
    */
   public function testConfigPagesPresaveSkipsRebuildWhenInstallationFinished(): void {
     $GLOBALS['install_state'] = ['installation_finished' => TRUE];
@@ -85,17 +80,12 @@ class InstallHooksTest extends UnitTestCase {
     $routeBuilder = $this->createMock(RouteBuilderInterface::class);
     $routeBuilder->expects($this->never())->method('rebuild');
 
-    $container = new ContainerBuilder();
-    $container->set('router.builder', $routeBuilder);
-    \Drupal::setContainer($container);
-
     $configPage = $this->createMock(ConfigPagesInterface::class);
-    $this->hooks->configPagesPresave($configPage);
+    (new InstallHooks($routeBuilder))->configPagesPresave($configPage);
   }
 
   /**
-   * When an installation is actively being attempted, the router is
-   * rebuilt.
+   * Test the router is rebuilt while an installation is in progress.
    */
   public function testConfigPagesPresaveRebuildsRouterWhenInstalling(): void {
     $GLOBALS['install_state'] = ['installation_finished' => FALSE];
@@ -103,12 +93,8 @@ class InstallHooksTest extends UnitTestCase {
     $routeBuilder = $this->createMock(RouteBuilderInterface::class);
     $routeBuilder->expects($this->once())->method('rebuild');
 
-    $container = new ContainerBuilder();
-    $container->set('router.builder', $routeBuilder);
-    \Drupal::setContainer($container);
-
     $configPage = $this->createMock(ConfigPagesInterface::class);
-    $this->hooks->configPagesPresave($configPage);
+    (new InstallHooks($routeBuilder))->configPagesPresave($configPage);
   }
 
 }
