@@ -32,6 +32,7 @@ class CtaListBehavior extends ParagraphsBehaviorBase {
   public function defaultConfiguration(): array {
     return [
       'top_border' => FALSE,
+      'heading' => 'h2',
     ];
   }
 
@@ -44,6 +45,17 @@ class CtaListBehavior extends ParagraphsBehaviorBase {
       '#type' => 'checkbox',
       '#title' => $this->t('Remove Gray Line above content'),
       '#default_value' => (bool) $paragraph->getBehaviorSetting('su_cta_list_styles', 'top_border', FALSE),
+    ];
+    $element['heading'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Heading Level'),
+      '#options' => [
+        'h2' => 'H2',
+        'h3' => 'H3',
+        'h4' => 'H4',
+        'div.su-font-splash' => $this->t('Splash Text'),
+      ],
+      '#default_value' => $paragraph->getBehaviorSetting('su_cta_list_styles', 'heading', 'h2'),
     ];
     return $element;
   }

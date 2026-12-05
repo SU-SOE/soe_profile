@@ -15,6 +15,11 @@ props:
       type: string
       title: Header
       examples: [ ]
+    heading:
+      type: string
+      title: Heading Level
+      enum: [h2, h3, h4, div.su-font-splash]
+      default: h2
     links:
       type: array
       title: Links
