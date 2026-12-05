@@ -15,7 +15,12 @@
 
 <div{{ attributes }}>
 
-  <h2>{{ header }}</h2>
+  {% if heading|default('h2') == 'div.su-font-splash' %}
+    <div class="su-font-splash">{{ header }}</div>
+  {% else %}
+    {% set heading_tag = heading|default('h2') in ['h3', 'h4'] ? heading : 'h2' %}
+    <{{ heading_tag }}>{{ header }}</{{ heading_tag }}>
+  {% endif %}
 
   {{ description }}
 
