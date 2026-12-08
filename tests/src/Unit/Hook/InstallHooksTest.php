@@ -30,7 +30,7 @@ class InstallHooksTest extends UnitTestCase {
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->hooks = new InstallHooks();
+    $this->hooks = new InstallHooks($this->createMock(RouteBuilderInterface::class));
   }
 
   /**

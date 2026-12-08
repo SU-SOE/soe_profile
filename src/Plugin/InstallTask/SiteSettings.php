@@ -94,7 +94,7 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
     $this->authmap = $authmap;
     $this->passwordGenerator = $password_generator;
     $this->state = $state;
-    $this->logger = $logger_factory->get('soe_profile');
+    $this->logger = $logger;
   }
 
   /**
