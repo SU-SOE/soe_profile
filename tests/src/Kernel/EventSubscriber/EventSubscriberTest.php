@@ -12,7 +12,7 @@ use Drupal\file\Entity\File;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\media\Entity\Media;
 use Drupal\media\Entity\MediaType;
-use Drupal\soe_profile\EventSubscriber\StanfordProfileEventSubscriber;
+use Drupal\soe_profile\EventSubscriber\SoeProfileEventSubscriber;
 use GuzzleHttp\ClientInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -51,7 +51,7 @@ class EventSubscriberTest extends KernelTestBase {
   /**
    * Event subscriber object.
    *
-   * @var \Drupal\soe_profile\EventSubscriber\StanfordProfileEventSubscriber
+   * @var \Drupal\soe_profile\EventSubscriber\SoeProfileEventSubscriber
    */
   protected $eventSubscriber;
 
@@ -73,7 +73,7 @@ class EventSubscriberTest extends KernelTestBase {
     $messenger = \Drupal::messenger();
     $client = $this->createMock(ClientInterface::class);
 
-    $this->eventSubscriber = new TestStanfordStanfordProfileEventSubscriber($file_system, $client, $logger_factory, $messenger);
+    $this->eventSubscriber = new TestSoeStanfordProfileEventSubscriber($file_system, $client, $logger_factory, $messenger);
 
     /** @var \Drupal\media\MediaTypeInterface $media_type */
     $media_type = MediaType::create([
@@ -96,7 +96,7 @@ class EventSubscriberTest extends KernelTestBase {
    * Test the consumer secret is randomized.
    */
   public function testConsumerSecretRandomized() {
-    $this->assertContains('onContentImport', StanfordProfileEventSubscriber::getSubscribedEvents());
+    $this->assertContains('onContentImport', SoeProfileEventSubscriber::getSubscribedEvents());
     $consumer = Consumer::create([
       'client_id' => 'foobar',
       'label' => 'foobar',
@@ -170,7 +170,7 @@ class EventSubscriberTest extends KernelTestBase {
 /**
  * {@inheritDoc}
  */
-class TestStanfordStanfordProfileEventSubscriber extends StanfordProfileEventSubscriber {
+class TestSoeStanfordProfileEventSubscriber extends SoeProfileEventSubscriber {
 
   /**
    * {@inheritDoc}
