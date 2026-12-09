@@ -19,21 +19,6 @@ use PHPUnit\Framework\Attributes\Group;
 class InstallHooksTest extends UnitTestCase {
 
   /**
-   * The hook class under test.
-   *
-   * @var \Drupal\soe_profile\Hook\InstallHooks
-   */
-  protected InstallHooks $hooks;
-
-  /**
-   * {@inheritDoc}
-   */
-  protected function setUp(): void {
-    parent::setUp();
-    $this->hooks = new InstallHooks($this->createMock(RouteBuilderInterface::class));
-  }
-
-  /**
    * {@inheritDoc}
    */
   protected function tearDown(): void {
