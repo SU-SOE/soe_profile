@@ -9,12 +9,9 @@ use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Class ProfileMaintainingSectionTest
- *
- * @group soe_profile
- * @coversDefaultClass \Drupal\soe_profile\Plugin\HelpSection\ProfileHelpMaintainingSection
+ * Tests the profile maintaining help section plugin.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 class ProfileMaintainingSectionTest extends UnitTestCase {
 
   /**

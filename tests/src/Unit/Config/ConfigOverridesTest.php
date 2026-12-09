@@ -13,15 +13,14 @@ use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Class ConfigOverridesTest
- *
- * @group soe_profile
- * @coversDefaultClass \Drupal\soe_profile\Config\ConfigOverrides
+ * Tests the Stanford profile config overrides service.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 class ConfigOverridesTest extends UnitTestCase {
 
   /**
+   * Config overrides service being tested.
+   *
    * @var \Drupal\soe_profile\Config\ConfigOverrides
    */
   protected $overrideService;
@@ -55,7 +54,6 @@ class ConfigOverridesTest extends UnitTestCase {
    */
   public function testConfigOverrides() {
     $this->assertEquals('SoeProfileConfigOverride', $this->overrideService->getCacheSuffix());
-
     $this->assertNull($this->overrideService->createConfigObject('foo'));
     $this->assertInstanceOf(CacheableMetadata::class, $this->overrideService->getCacheableMetadata('foo'));
 

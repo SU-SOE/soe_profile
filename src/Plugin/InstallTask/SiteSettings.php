@@ -80,7 +80,7 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
       $container->get('externalauth.authmap'),
       $container->get('password_generator'),
       $container->get('state'),
-      $container->get('logger.channel.stanford_profile')
+      $container->get('logger.channel.soe_profile')
     );
   }
 
@@ -94,7 +94,7 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
     $this->authmap = $authmap;
     $this->passwordGenerator = $password_generator;
     $this->state = $state;
-    $this->logger = $logger_factory->get('soe_profile');
+    $this->logger = $logger;
   }
 
   /**
