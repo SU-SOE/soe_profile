@@ -7,6 +7,14 @@
 
 {% set heading_behavior = paragraph.getBehaviorSetting("hero_pattern", "heading", "h2")|split(".") %}
 
+{# The card renders its body after the headline. CSS keeps the superhead above it visually. #}
+{% set card_body %}
+  {%- if sup_header -%}
+    <div class="su-card__superhead">{{ sup_header }}</div>
+  {%- endif -%}
+  {{- content.su_banner_body -}}
+{% endset %}
+
 <div{{ attributes }}>
   {{ title_prefix }}
   {{ include("jumpstart_ui:hero", {
@@ -17,8 +25,7 @@
     overlay_position: paragraph.getBehaviorSetting("hero_pattern", "overlay_position", "left"),
     wrapper_class: "bottom-margin-" ~ paragraph.getBehaviorSetting("hero_pattern", "space_below", "default"),
     headline: headline,
-    super_headline: sup_header,
-    body: content.su_banner_body,
+    body: card_body,
     button_link: button_link,
     button_label: button_label,
     show_card: headline or sup_header or banner_body or button_label or button_link
