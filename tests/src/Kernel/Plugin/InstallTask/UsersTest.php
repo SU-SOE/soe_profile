@@ -10,11 +10,9 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Class UsersTest.
- *
- * @coversDefaultClass \Drupal\soe_profile\Plugin\InstallTask\Users
+ * Tests the users install task.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 #[RunTestsInSeparateProcesses]
 class UsersTest extends KernelTestBase {
 

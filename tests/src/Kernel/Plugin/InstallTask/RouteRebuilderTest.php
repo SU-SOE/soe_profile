@@ -5,13 +5,13 @@ namespace Drupal\Tests\soe_profile\Kernel\Plugin\InstallTask;
 use Drupal\Core\Routing\RouteBuilderInterface;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\soe_profile\Plugin\InstallTask\RouteRebuilder;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Class RouteRebuilderTest.
- *
- * @coversDefaultClass \Drupal\soe_profile\Plugin\InstallTask\RouteRebuilder
+ * Tests the route rebuilder install task.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 #[RunTestsInSeparateProcesses]
 class RouteRebuilderTest extends KernelTestBase {
 

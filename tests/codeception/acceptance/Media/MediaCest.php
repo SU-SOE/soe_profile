@@ -126,8 +126,6 @@ class MediaCest {
 
   /**
    * Embeddable form fields.
-   *
-   * @group foobar
    */
   public function testForEmbeddableFormFields(AcceptanceTester $I) {
     $I->logInWithRole('administrator');

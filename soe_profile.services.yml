@@ -1,7 +1,7 @@
 services:
-  logger.channel.stanford_profile:
+  logger.channel.soe_profile:
     parent: logger.channel_base
-    arguments: ['stanford_profile']
+    arguments: ['soe_profile']
   plugin.manager.install_tasks:
     class: Drupal\soe_profile\InstallTaskManager
     parent: default_plugin_manager
