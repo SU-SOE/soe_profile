@@ -4,6 +4,7 @@
 <div{{ attributes }}>
   {{ title_prefix }}
   {{ include("jumpstart_ui:card", {
+    modifier_class: link_style == "red_button" ? "su-card--red-button" : "",
     header_tag: heading_behavior.0,
     header_classes: heading_behavior|slice(1)|join(" "),
     visually_hide_header: paragraph.getBehaviorSetting("su_card_styles", "hide_heading", false),
