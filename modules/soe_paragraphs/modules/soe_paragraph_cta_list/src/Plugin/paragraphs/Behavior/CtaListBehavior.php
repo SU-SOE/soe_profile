@@ -53,7 +53,6 @@ class CtaListBehavior extends ParagraphsBehaviorBase {
         'h2' => 'H2',
         'h3' => 'H3',
         'h4' => 'H4',
-        'div.su-font-splash' => $this->t('Splash Text'),
       ],
       '#default_value' => $paragraph->getBehaviorSetting('su_cta_list_styles', 'heading', 'h2'),
     ];

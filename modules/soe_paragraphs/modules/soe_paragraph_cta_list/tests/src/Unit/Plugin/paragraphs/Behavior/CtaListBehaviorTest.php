@@ -68,7 +68,7 @@ class CtaListBehaviorTest extends UnitTestCase {
     $this->assertEquals('checkbox', $element['top_border']['#type']);
     $this->assertSame('select', $element['heading']['#type']);
     $this->assertSame('h2', $element['heading']['#default_value']);
-    $this->assertSame(['h2', 'h3', 'h4', 'div.su-font-splash'], array_keys($element['heading']['#options']));
+    $this->assertSame(['h2', 'h3', 'h4'], array_keys($element['heading']['#options']));
 
     // Test form build with non-default value.
     $paragraph = $this->createMock(ParagraphInterface::class);

@@ -15,12 +15,8 @@
 
 <div{{ attributes }}>
 
-  {% if heading|default('h2') == 'div.su-font-splash' %}
-    <div class="su-cta-list-paragraph__title su-font-splash">{{ header }}</div>
-  {% else %}
-    {% set heading_tag = heading|default('h2') in ['h3', 'h4'] ? heading : 'h2' %}
-    <{{ heading_tag }} class="su-cta-list-paragraph__title">{{ header }}</{{ heading_tag }}>
-  {% endif %}
+  {% set heading_tag = heading in ['h3', 'h4'] ? heading : 'h2' %}
+  <{{ heading_tag }} class="su-cta-list-paragraph__title">{{ header }}</{{ heading_tag }}>
 
   {{ description }}
 
