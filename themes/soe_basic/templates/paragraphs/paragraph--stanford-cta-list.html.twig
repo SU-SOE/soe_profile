@@ -9,6 +9,7 @@
   {{ include("soe_paragraphs:soe_cta_list", {
     remove_gray_line: paragraph.getBehaviorSetting("su_cta_list_styles", "top_border", false),
     header: paragraph.stanford_cta_list_header.value,
+    heading: paragraph.getBehaviorSetting("su_cta_list_styles", "heading", "h2"),
     description: content.stanford_cta_list_deck,
     links: links
   }, with_context = false) }}
