@@ -59,8 +59,8 @@ class BannerCest {
     ]);
 
     $I->amOnPage($node->toUrl()->toString());
-    $I->canSee($field_values['sup_header']);
     $I->canSee($field_values['header'], 'h2');
+    $I->canSee($field_values['sup_header'], '.ptype-stanford-banner .su-card__contents > h2 + .su-card__superhead');
     $I->canSee($field_values['body']);
     $I->canSeeLink($field_values['title'], $field_values['uri']);
 
