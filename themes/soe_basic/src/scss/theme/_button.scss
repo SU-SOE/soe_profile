@@ -67,6 +67,10 @@ a {
   }
 }
 
+.su-card--red-button > .su-card__contents > .su-card__button > .su-button {
+  @include button-primary;
+}
+
 // Back to all events or news link.
 .more-link {
   a {

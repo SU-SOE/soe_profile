@@ -7,6 +7,17 @@
  * Long description.
  */
 
+use Drupal\soe_paragraphs\Plugin\paragraphs\Behavior\SoeCardBehavior;
+
+/**
+ * Implements hook_paragraphs_behavior_info_alter().
+ */
+function soe_paragraphs_paragraphs_behavior_info_alter(array &$behaviors): void {
+  if (isset($behaviors['su_card_styles'])) {
+    $behaviors['su_card_styles']['class'] = SoeCardBehavior::class;
+  }
+}
+
 /**
  * Implements hook_page_attachments().
  */

@@ -125,6 +125,29 @@ class CardCest {
     $I->waitForElementNotVisible('.ui-dialog');
     $I->click('Save');
     $I->canSee($field_values['header'], 'h2.visually-hidden');
+
+    // Red button link style.
+    $I->amOnPage($node->toUrl('edit-form')->toString());
+    $I->scrollTo('.js-lpb-component', 0, -100);
+    $I->moveMouseOver('.js-lpb-component', 10, 10);
+    $I->click('Edit', '.lpb-controls');
+    $I->waitForText('Behaviors');
+    $I->clickWithLeftButton('.lpb-behavior-plugins summary');
+    $I->selectOption('Link Style', 'Red Button');
+
+    $I->click('Save', '.ui-dialog-buttonpane');
+    $I->waitForElementNotVisible('.ui-dialog');
+    $I->click('Save');
+    $I->canSee($field_values['title'], '.su-card--red-button .su-button');
+
+    // The saved choice is still selected when the card is reopened.
+    $I->amOnPage($node->toUrl('edit-form')->toString());
+    $I->scrollTo('.js-lpb-component', 0, -100);
+    $I->moveMouseOver('.js-lpb-component', 10, 10);
+    $I->click('Edit', '.lpb-controls');
+    $I->waitForText('Behaviors');
+    $I->clickWithLeftButton('.lpb-behavior-plugins summary');
+    $I->seeOptionIsSelected('Link Style', 'Red Button');
   }
 
 }
