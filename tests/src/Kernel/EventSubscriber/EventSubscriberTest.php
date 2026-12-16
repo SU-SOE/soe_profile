@@ -24,7 +24,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Tests the Stanford profile event subscriber.
  */
-class SoeProfileEventSubscriberTest extends KernelTestBase {
+#[Group('soe_profile')]
+#[RunTestsInSeparateProcesses]
+class EventSubscriberTest extends KernelTestBase {
 
   /**
    * {@inheritdoc}
@@ -71,7 +73,7 @@ class SoeProfileEventSubscriberTest extends KernelTestBase {
     $messenger = \Drupal::messenger();
     $client = $this->createMock(ClientInterface::class);
 
-    $this->eventSubscriber = new TestSoeProfileEventSubscriber($file_system, $client, $logger_factory, $messenger);
+    $this->eventSubscriber = new TestSoeStanfordProfileEventSubscriber($file_system, $client, $logger_factory, $messenger);
 
     /** @var \Drupal\media\MediaTypeInterface $media_type */
     $media_type = MediaType::create([
@@ -168,7 +170,7 @@ class SoeProfileEventSubscriberTest extends KernelTestBase {
 /**
  * {@inheritDoc}
  */
-class TestSoeProfileEventSubscriber extends SoeProfileEventSubscriber {
+class TestSoeStanfordProfileEventSubscriber extends SoeProfileEventSubscriber {
 
   /**
    * {@inheritDoc}

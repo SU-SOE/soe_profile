@@ -6,14 +6,13 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\layout_builder\Entity\LayoutBuilderEntityViewDisplay;
 use Drupal\node\Entity\NodeType;
 use Drupal\soe_profile\StanfordProfilePermissions;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Class StanfordProfilePermissionsTest.
- *
- * @group soe_profile
- * @coversDefaultClass \Drupal\soe_profile\StanfordProfilePermissions
+ * Tests the layout library permissions callback.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 #[RunTestsInSeparateProcesses]
 class StanfordProfilePermissionsTest extends KernelTestBase {
 

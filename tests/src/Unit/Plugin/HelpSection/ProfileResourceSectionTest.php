@@ -4,18 +4,14 @@ namespace Drupal\Tests\soe_profile\Unit\Plugin\HelpSection;
 
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Utility\LinkGeneratorInterface;
-use Drupal\soe_profile\Plugin\HelpSection\ProfileConnectSection;
 use Drupal\soe_profile\Plugin\HelpSection\ProfileResourceSection;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Class ProfileConnectSectionTest
- *
- * @group soe_profile
- * @coversDefaultClass \Drupal\soe_profile\Plugin\HelpSection\ProfileResourceSection
+ * Class ProfileConnectSectionTest.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 class ProfileResourceSectionTest extends UnitTestCase {
 
   /**

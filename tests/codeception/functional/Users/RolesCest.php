@@ -70,7 +70,7 @@ class RolesCest {
       'type' => 'stanford_page',
       'title' => $this->faker->words(3, TRUE),
     ]);
-    $test_home_url = $test_home->toUrl()->toString();
+    $test_home_url = '/node/' . $test_home->id();
     \Drupal::state()->set('soe_profile.front_page', $test_home_url);
     $I->runDrush('cache-rebuild');
     $I->assertEquals($test_home_url, $this->getFrontPagePath($I));

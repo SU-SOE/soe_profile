@@ -15,23 +15,8 @@ use PHPUnit\Framework\Attributes\Group;
 /**
  * Unit tests for InstallHooks.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 class InstallHooksTest extends UnitTestCase {
-
-  /**
-   * The hook class under test.
-   *
-   * @var \Drupal\soe_profile\Hook\InstallHooks
-   */
-  protected InstallHooks $hooks;
-
-  /**
-   * {@inheritDoc}
-   */
-  protected function setUp(): void {
-    parent::setUp();
-    $this->hooks = new InstallHooks();
-  }
 
   /**
    * {@inheritDoc}
@@ -48,13 +33,13 @@ class InstallHooksTest extends UnitTestCase {
     $installTaskManager = $this->createMock(InstallTaskManager::class);
     $installTaskManager->expects($this->once())
       ->method('runTasks')
-      ->with(['parameters' => ['profile' => 'stanford_profile']]);
+      ->with(['parameters' => ['profile' => 'soe_profile']]);
 
     $container = new ContainerBuilder();
     $container->set('plugin.manager.install_tasks', $installTaskManager);
     \Drupal::setContainer($container);
 
-    $install_state = ['parameters' => ['profile' => 'stanford_profile']];
+    $install_state = ['parameters' => ['profile' => 'soe_profile']];
     InstallHooks::finalTask($install_state);
   }
 

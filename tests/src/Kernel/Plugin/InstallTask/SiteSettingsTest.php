@@ -15,13 +15,13 @@ use GuzzleHttp\Psr7\Stream;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Drupal\soe_profile\Plugin\InstallTask\SiteSettings;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Class SiteSettingsTest.
- *
- * @coversDefaultClass \Drupal\soe_profile\Plugin\InstallTask\SiteSettings
+ * Tests the site settings install task.
  */
-#[Group('stanford_profile')]
+#[Group('soe_profile')]
 #[RunTestsInSeparateProcesses]
 class SiteSettingsTest extends KernelTestBase {
 
@@ -183,7 +183,7 @@ class SiteSettingsTest extends KernelTestBase {
    */
   protected function runInstallTask($throw_guzzle_exception = NULL) {
     $this->container->set('http_client', $this->getMockGuzzle($throw_guzzle_exception));
-    $this->container->set('logger.channel.stanford_profile', $this->createMock(LoggerChannelInterface::class));
+    $this->container->set('logger.channel.soe_profile', $this->createMock(LoggerChannelInterface::class));
     $plugin = TestSiteSettings::create($this->container, [], '', []);
     $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
     $plugin->runTask($install_state);
