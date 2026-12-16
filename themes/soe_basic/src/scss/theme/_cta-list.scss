@@ -3,10 +3,10 @@
 // Overrides to the CTA list paragraph
 .su-cta-list-paragraph {
 
-  .su-cta-list-paragraph__header {
-    h2 {
-      font-weight: $su-font-black;
-      font-size: inherit;
-    }
+  > .su-cta-list-paragraph__title {
+    @include soe--type-3;
+
+    letter-spacing: -0.016em;
+    margin-bottom: 0.83em; // Match the existing H2 spacing.
   }
 }

@@ -56,8 +56,12 @@ class StanfordCTAListCest {
   /**
    * Create a node to hold the paragraph.
    */
-  protected function createNodeWithParagraph(AcceptanceTester $I) {
+  protected function createNodeWithParagraph(AcceptanceTester $I, ?string $heading = NULL) {
     $paragraph = $this->createParagraph($I);
+    if ($heading !== NULL) {
+      $paragraph->setBehaviorSettings('su_cta_list_styles', ['heading' => $heading]);
+      $paragraph->save();
+    }
 
     $node = $I->createEntity([
       'type' => 'stanford_page',
@@ -76,11 +80,20 @@ class StanfordCTAListCest {
   public function testCtaList(AcceptanceTester $I) {
     $node = $this->createNodeWithParagraph($I);
     $I->amOnPage($node->toUrl()->toString());
-    $I->canSee('Lorem Ipsum CTA List');
+    $I->see('Lorem Ipsum CTA List', '.su-cta-list-paragraph h2');
     $I->canSee('Test value for the deck');
     $I->canSeeLink('Link Alpha', 'http://google.com');
     $I->canSeeLink('Link Beta', 'http://google.com');
     $I->canSeeLink('Link Gamma', 'http://google.com');
+  }
+
+  /**
+   * Test the rendered heading after saving an H3 behavior setting.
+   */
+  public function testCtaListHeadingLevel(AcceptanceTester $I) {
+    $node = $this->createNodeWithParagraph($I, 'h3');
+    $I->amOnPage($node->toUrl()->toString());
+    $I->see('Lorem Ipsum CTA List', '.su-cta-list-paragraph > h3');
   }
 
   /**

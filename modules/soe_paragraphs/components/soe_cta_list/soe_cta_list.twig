@@ -15,7 +15,8 @@
 
 <div{{ attributes }}>
 
-  <h2>{{ header }}</h2>
+  {% set heading_tag = heading in ['h3', 'h4'] ? heading : 'h2' %}
+  <{{ heading_tag }} class="su-cta-list-paragraph__title">{{ header }}</{{ heading_tag }}>
 
   {{ description }}
 

@@ -50,12 +50,14 @@ class CtaListBehaviorTest extends UnitTestCase {
     // Test default configuration.
     $default_config = $behavior->defaultConfiguration();
     $this->assertFalse($default_config['top_border']);
+    $this->assertSame('h2', $default_config['heading']);
 
     // Test form build with default value.
     $paragraph = $this->createMock(ParagraphInterface::class);
-    $paragraph->method('getBehaviorSetting')
-      ->with('su_cta_list_styles', 'top_border', FALSE)
-      ->willReturn(FALSE);
+    $paragraph->method('getBehaviorSetting')->willReturnMap([
+      ['su_cta_list_styles', 'top_border', FALSE, FALSE],
+      ['su_cta_list_styles', 'heading', 'h2', 'h2'],
+    ]);
 
     $form = [];
     $form_state = new FormState();
@@ -64,15 +66,20 @@ class CtaListBehaviorTest extends UnitTestCase {
     $this->assertFalse($element['top_border']['#default_value']);
     $this->assertEquals('Remove Gray Line above content', (string) $element['top_border']['#title']);
     $this->assertEquals('checkbox', $element['top_border']['#type']);
+    $this->assertSame('select', $element['heading']['#type']);
+    $this->assertSame('h2', $element['heading']['#default_value']);
+    $this->assertSame(['h2', 'h3', 'h4'], array_keys($element['heading']['#options']));
 
     // Test form build with non-default value.
     $paragraph = $this->createMock(ParagraphInterface::class);
-    $paragraph->method('getBehaviorSetting')
-      ->with('su_cta_list_styles', 'top_border', FALSE)
-      ->willReturn(TRUE);
+    $paragraph->method('getBehaviorSetting')->willReturnMap([
+      ['su_cta_list_styles', 'top_border', FALSE, TRUE],
+      ['su_cta_list_styles', 'heading', 'h2', 'h3'],
+    ]);
 
     $element = $behavior->buildBehaviorForm($paragraph, $form, $form_state);
     $this->assertTrue($element['top_border']['#default_value']);
+    $this->assertSame('h3', $element['heading']['#default_value']);
 
     // Test view() with border enabled (default - checkbox unchecked).
     $display = $this->createMock(EntityViewDisplayInterface::class);
